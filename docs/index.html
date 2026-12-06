@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Snake</title>
+<meta name="description" content="Classic Snake in the browser. Arrow keys, WASD or swipe.">
+<style>
+  :root { --bg:#0f111a; --grid:#181b28; --head:#66d9a8; --body:#3eb489; --food:#ff6b6b; --text:#e6e9f0; --accent:#ffd166; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--text); font-family: Consolas, "SFMono-Regular", Menlo, monospace; }
+  body { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:12px; touch-action:none; user-select:none; -webkit-user-select:none; }
+  header { width:min(100%, 672px); display:flex; justify-content:space-between; align-items:baseline; font-weight:bold; font-size:18px; }
+  header .accent { color:var(--accent); }
+  #wrap { position:relative; width:min(100%, 672px); }
+  canvas { display:block; width:100%; height:auto; aspect-ratio:28/22; background:var(--bg); border-radius:10px; border:2px solid var(--grid); }
+  #overlay { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; background:rgba(15,17,26,.78); border-radius:10px; text-align:center; padding:16px; }
+  #overlay.hidden { display:none; }
+  #overlay h1 { margin:0; font-size:clamp(28px,8vw,48px); color:var(--accent); }
+  #overlay p { margin:0; color:#aab0c0; font-size:14px; }
+  button { font:inherit; font-weight:bold; background:var(--head); color:#0f111a; border:0; border-radius:8px; padding:12px 22px; min-height:44px; cursor:pointer; }
+  #pad { display:none; grid-template-columns:repeat(3,64px); grid-template-rows:repeat(2,56px); gap:8px; }
+  #pad button { padding:0; background:var(--grid); color:var(--text); font-size:22px; min-height:48px; }
+  #pad .up { grid-column:2; } #pad .left { grid-column:1; grid-row:2; } #pad .down { grid-column:2; grid-row:2; } #pad .right { grid-column:3; grid-row:2; }
+  @media (pointer:coarse) { #pad { display:grid; } }
+  footer { font-size:12px; color:#7d8396; text-align:center; }
+  footer a { color:#7d8396; }
+</style>
+</head>
+<body>
+<header><span>SNAKE</span><span>Score <span id="score" class="accent">0</span> · Best <span id="best" class="accent">0</span> · Speed <span id="speed" class="accent">8</span></span></header>
+<div id="wrap">
+  <canvas id="board" width="672" height="528" aria-label="Snake board"></canvas>
+  <div id="overlay"><h1 id="title">SNAKE</h1><p id="msg">Arrow keys, WASD or swipe. Walls wrap around.</p><button id="start" type="button">Start</button></div>
+</div>
+<div id="pad" aria-label="Touch controls">
+  <button class="up" data-d="UP" aria-label="Up">▲</button>
+  <button class="left" data-d="LEFT" aria-label="Left">◀</button>
+  <button class="down" data-d="DOWN" aria-label="Down">▼</button>
+  <button class="right" data-d="RIGHT" aria-label="Right">▶</button>
+</div>
+<footer>Space or P to pause · Enter to restart · <a href="https://github.com/Ryadlagdim/snake-game">source</a></footer>
+<script src="snake-logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

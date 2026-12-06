@@ -4,6 +4,14 @@ A classic Snake game built in Python with **pygame**, designed with clean object
 
 ![Screenshot](assets/screenshot.png)
 
+**Play in the browser: https://ryadlagdim.github.io/snake-game/**
+
+A web port of the same game lives in `docs/` (HTML5 canvas, plain JavaScript, no dependencies). Same rules as the pygame version: wrap-around walls, speed rises every 5 foods. Extras: pause, best score saved in the browser, swipe and on-screen buttons on touch devices.
+
+![Web version](assets/web-desktop.png)
+
+Run the web tests (Node 18+): `node --test web-tests/logic.test.js`. The pygame version below is unchanged.
+
 ## Features
 
 - Smooth grid movement with wrap-around edges
