@@ -335,10 +335,11 @@ function show_infobox() {
         var info=(window.infobox&&infobox.innerText)||"";
         var pct=Math.min(95, 5+idx*18+Math.min(15,s/4));
         if(/Ready to start/i.test(info)||(window.MM&&MM.UME===false&&idx>=4&&/Ready/i.test(info))){ ready=true; }
-        if(ready){ $("sg-fill").style.width="100%"; $("sg-status").textContent="Ready!"; $("sg-start").style.display="block"; $("sg-hint").textContent="Tap the button, then swipe (or use arrow keys / WASD) to steer."; }
-        else { $("sg-fill").style.width=pct+"%"; $("sg-status").textContent=steps[idx][1]+"... ("+s+"s)";
+        if(ready&&!(window.MM&&MM.UME)){ $("sg-fill").style.width="100%"; $("sg-status").textContent="Ready!"; $("sg-start").style.display="block"; $("sg-hint").textContent="Tap the button, then swipe (or use arrow keys / WASD) to steer."; }
+        else if(!ready){ $("sg-fill").style.width=pct+"%"; $("sg-status").textContent=steps[idx][1]+"... ("+s+"s)";
           if(s>45) $("sg-hint").textContent="Slow connection. Keep this page open, or use the fast version."; }
-        if(window.MM&&MM.UME&&ready){ done=true; clearInterval(iv); $("sg-ov").style.display="none"; }
+        if(window.MM&&MM.UME&&ready){ $("sg-start").style.display="none"; $("sg-status").textContent="Starting the game..."; $("sg-hint").textContent="";
+          if(window.infobox&&infobox.style.display==="none"){ done=true; clearInterval(iv); $("sg-ov").style.display="none"; } }
         if(!ready&&s>240) fail("Loading is taking too long.");
       },500);
       $("sg-start").addEventListener("click",function(){ /* tap bubbles to the page: unlocks audio/input */
