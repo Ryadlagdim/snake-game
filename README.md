@@ -4,9 +4,13 @@ A classic Snake game built in Python with **pygame**, designed with clean object
 
 ![Screenshot](assets/screenshot.png)
 
-**Play in the browser: https://ryadlagdim.github.io/snake-game/**
+**Play the real Python in the browser: https://ryadlagdim.github.io/snake-game/python/**
 
-A web port of the same game lives in `docs/` (HTML5 canvas, plain JavaScript, no dependencies). Same rules as the pygame version: wrap-around walls, speed rises every 5 foods. Extras: pause, best score saved in the browser, swipe and on-screen buttons on touch devices.
+The pygame game itself runs in the browser, compiled to WebAssembly with [pygbag](https://pygame-web.github.io/). It is the same OOP code (`Snake`, `Food`, same rules and speed curve), with a smooth renderer on top: interpolated movement, a rounded tapered body, shading, eyes that look where the snake goes and a pulsing food glow. Source in `web/`, built bundle in `docs/python/`. Swipe works on touch devices. First load downloads the Python runtime (a few MB), so it takes a moment.
+
+![Python in the browser](assets/python-web.png)
+
+A lighter JavaScript port of the same game also lives in `docs/` (HTML5 canvas, no dependencies) as a fast-loading fallback: https://ryadlagdim.github.io/snake-game/ . Same rules: wrap-around walls, speed rises every 5 foods. Extras: pause, best score saved in the browser, swipe and on-screen buttons on touch devices.
 
 ![Web version](assets/web-desktop.png)
 
@@ -51,9 +55,17 @@ snake-game/
 │   └── game.py           # Game class (loop, score, rendering)
 ├── tests/
 │   └── test_logic.py     # headless unit tests
+├── web/
+│   ├── main.py           # browser edition: smooth renderer + async loop (pygbag)
+│   └── snake_game/       # copy of the game classes for the pygbag build
+├── docs/
+│   ├── index.html        # JavaScript fallback port
+│   └── python/           # pygbag build output (real Python in the browser)
 └── assets/
     └── screenshot.png
 ```
+
+Build the browser edition with `pygbag --build web/` and copy `web/build/web/` into `docs/python/`.
 
 ## Tests
 

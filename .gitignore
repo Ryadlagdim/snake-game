@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 .venv/
 students.db
+web/build/
+__pycache__/
