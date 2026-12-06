@@ -182,7 +182,7 @@ function show_infobox() {
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="viewport" content="height=device-height, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes"/>
 
@@ -289,6 +289,63 @@ function show_infobox() {
 </head>
 
 <body>
+    <!-- Start / loading overlay (phone friendly). Sits above the pygbag loader. -->
+    <style>
+      #sg-ov{position:fixed;inset:0;z-index:2147483000;background:#0f111a;color:#e6e9f0;
+        font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;
+        align-items:center;justify-content:center;text-align:center;padding:20px;box-sizing:border-box}
+      #sg-ov .card{max-width:420px;width:100%}
+      #sg-ov h1{font-size:28px;margin:0 0 6px;color:#66d9a8}
+      #sg-ov p{margin:8px 0;color:#aab1c4;line-height:1.45;font-size:15px}
+      #sg-bar{height:10px;background:#242a3d;border-radius:6px;overflow:hidden;margin:18px 0 8px}
+      #sg-fill{height:100%;width:3%;background:linear-gradient(90deg,#3eb489,#66d9a8);transition:width .4s}
+      #sg-status{font-weight:600;color:#e6e9f0}
+      #sg-start{display:none;width:100%;margin-top:16px;padding:18px;font-size:22px;font-weight:700;border:0;
+        border-radius:14px;background:#66d9a8;color:#0f111a}
+      #sg-alt{display:inline-block;margin-top:18px;padding:12px 18px;border-radius:12px;border:1px solid #66d9a8;
+        color:#66d9a8;text-decoration:none;font-weight:600}
+      #sg-err{display:none;color:#ff8a8a}
+      #infobox{display:none !important} html,body{touch-action:none;overscroll-behavior:none}
+    </style>
+    <div id="sg-ov"><div class="card">
+      <h1>Snake (real Python)</h1>
+      <p>Python is running in your browser. First load downloads about 15 MB, so it can take up to a minute on a phone.</p>
+      <div id="sg-bar"><div id="sg-fill"></div></div>
+      <p id="sg-status">Starting...</p>
+      <p id="sg-hint"></p>
+      <p id="sg-err"></p>
+      <button id="sg-start" type="button">TAP TO PLAY</button>
+      <a id="sg-alt" href="../">Play the fast version instead</a>
+    </div></div>
+    <script>
+    (function(){
+      var t0=Date.now(), $=function(i){return document.getElementById(i)};
+      var steps=[["pythons.js","Loading Python loader"],["main.js","Loading Python runtime"],["main.data","Downloading Python files"],
+                 ["main.wasm","Downloading Python engine"],["web.tar.gz","Loading the game"]];
+      var shown=3, ready=false, done=false;
+      function names(){try{return performance.getEntriesByType("resource").map(function(r){return r.name})}catch(e){return[]}}
+      function fail(msg){ if(done)return; $("sg-err").style.display="block";
+        $("sg-err").textContent=msg+" Try the fast version below."; $("sg-status").textContent="Could not start"; }
+      if(typeof WebAssembly==="undefined"){fail("This browser has no WebAssembly support.");}
+      window.addEventListener("error",function(e){ if(e&&e.message&&!ready&&!/ResizeObserver|Script error/.test(e.message)) fail("Error: "+e.message); });
+      window.addEventListener("unhandledrejection",function(e){ if(!ready) fail("Load error: "+((e.reason&&e.reason.message)||e.reason||"unknown")); });
+      var iv=setInterval(function(){
+        var s=Math.round((Date.now()-t0)/1000), n=names(), idx=0, i;
+        for(i=0;i<steps.length;i++){ if(n.some(function(x){return x.indexOf(steps[i][0])>-1})) idx=i; }
+        var info=(window.infobox&&infobox.innerText)||"";
+        var pct=Math.min(95, 5+idx*18+Math.min(15,s/4));
+        if(/Ready to start/i.test(info)||(window.MM&&MM.UME===false&&idx>=4&&/Ready/i.test(info))){ ready=true; }
+        if(ready){ $("sg-fill").style.width="100%"; $("sg-status").textContent="Ready!"; $("sg-start").style.display="block"; $("sg-hint").textContent="Tap the button, then swipe (or use arrow keys / WASD) to steer."; }
+        else { $("sg-fill").style.width=pct+"%"; $("sg-status").textContent=steps[idx][1]+"... ("+s+"s)";
+          if(s>45) $("sg-hint").textContent="Slow connection. Keep this page open, or use the fast version."; }
+        if(window.MM&&MM.UME&&ready){ done=true; clearInterval(iv); $("sg-ov").style.display="none"; }
+        if(!ready&&s>240) fail("Loading is taking too long.");
+      },500);
+      $("sg-start").addEventListener("click",function(){ /* tap bubbles to the page: unlocks audio/input */
+        setTimeout(function(){ if(!(window.MM&&MM.UME)){ try{ MM.UME=true; }catch(e){} } },300); });
+    })();
+    </script>
+
 
     <div id="transfer" align=center>
 <!--        <div class="spinner" id='spinner'></div> -->
